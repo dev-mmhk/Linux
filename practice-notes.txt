@@ -1,0 +1,5 @@
+I am learning linux
+Git is fun
+Allah is with me. So I don't have fear
+New branch 'feature-test' is added
+I want to see difference
