@@ -1,426 +1,501 @@
-Git সম্পূর্ণ চিটশিট
-শুরু থেকে Pull Request পর্যন্ত, সাথে পরে কাজে লাগার মতো উচ্চতর কমান্ড। <...> মানে নিজের মান বসাতে হবে।
-১. মূল ধারণা
-Working Directory → git add → Staging Area → git commit → Local Repository → git push → Remote (GitHub)
-শব্দ
-মানে
-Repository (repo)
-প্রজেক্ট ও তার পুরো ইতিহাস (.git ফোল্ডারে থাকে)
-Commit
-ইতিহাসের একটা সেভ পয়েন্ট
-Branch
-সমান্তরাল কাজের আলাদা লাইন
-HEAD
-এখন যে commit/branch-এ আছেন তার নির্দেশক
-origin
-আপনার remote রিপো (সাধারণত নিজের GitHub রিপো বা fork)
-upstream
-fork করার মূল রিপো
-Fork
-অন্যের রিপোর নিজের অ্যাকাউন্টে কপি
-Pull Request (PR)
-"আমার পরিবর্তন মেশান" এই অনুরোধ
-Tag
-commit-এ স্থায়ী লেবেল, যেমন v1.0
-Stash
-অসমাপ্ত কাজ রাখার সাময়িক তাক
-২. প্রাথমিক সেটআপ
-কমান্ড
-কাজ
-git --version
-Git-এর ভার্সন দেখায়
-git config --global user.name "নাম"
-নাম সেট করে
-git config --global user.email "ইমেইল"
-ইমেইল সেট করে
-git config --global init.defaultBranch main
-নতুন রিপোর ডিফল্ট branch main করে
-git config --global core.editor "nano"
-ডিফল্ট এডিটর বদলায় (Vim না চাইলে)
-git config --global alias.st status
-git st দিয়ে git status চালানোর শর্টকাট
-git config --list
-সব সেটিং দেখায়
-git help <কমান্ড>
-কমান্ডের ম্যানুয়াল খোলে
-৩. রিপোজিটরি শুরু
-কমান্ড
-কাজ
-git init
-বর্তমান ফোল্ডারে নতুন রিপো শুরু করে
-git clone <URL>
-রিমোট রিপো পুরো ইতিহাস সহ নামায়
-git clone <URL> <ফোল্ডার>
-নির্দিষ্ট নামের ফোল্ডারে নামায়
-git clone --depth 1 <URL>
-শুধু সর্বশেষ অবস্থা নামায় (দ্রুত, হালকা)
-৪. দৈনন্দিন মূল চক্র
-কমান্ড
-কাজ
-git status
-ফাইলের অবস্থা দেখায়
-git status -s
-সংক্ষিপ্ত অবস্থা
-git add <ফাইল>
-একটা ফাইল staging-এ রাখে
-git add .
-সব পরিবর্তন staging-এ রাখে
-git add -p
-পরিবর্তনের অংশ বেছে বেছে staging-এ রাখে
-git commit -m "মেসেজ"
-staged পরিবর্তন সেভ করে
-git commit -am "মেসেজ"
-ট্র্যাক করা ফাইলের add + commit একসাথে
-git commit --amend
-শেষ commit বদলায় (মেসেজ বা ফাইল যোগ)
-git commit --amend --no-edit
-মেসেজ না বদলে শেষ commit-এ ফাইল যোগ করে
-git rm <ফাইল>
-ফাইল মোছে ও মোছাটা staging-এ রাখে
-git rm --cached <ফাইল>
-ডিস্কে রেখে Git-এর ট্র্যাকিং থেকে সরায়
-git mv <পুরোনো> <নতুন>
-ফাইলের নাম বদলায় বা সরায়
-ভালো commit মেসেজের নিয়ম
-• ছোট ও পরিষ্কার লিখুন, যেমন "লগইন পেজে ভ্যালিডেশন যোগ"
-• এক commit-এ এক কাজ
-• "fix", "update", "asdf" এর মতো অস্পষ্ট মেসেজ এড়ান
-৫. পরিবর্তন ও ইতিহাস দেখা
-কমান্ড
-কাজ
-git diff
-staging-এ না রাখা পরিবর্তন দেখায়
-git diff --staged
-staged পরিবর্তন দেখায়
-git diff <branch1> <branch2>
-দুই branch-এর পার্থক্য
-git log
-পূর্ণ ইতিহাস
-git log --oneline
-প্রতি commit এক লাইনে
-git log --oneline --graph --all
-সব branch সহ গ্রাফ
-git log -n 5
-শেষ ৫টা commit
-git log --author="নাম"
-নির্দিষ্ট ব্যক্তির commit
-git log --since="2 weeks ago"
-সময় ধরে ফিল্টার
-git log -p <ফাইল>
-ফাইলের পরিবর্তনের ইতিহাস
-git log --grep="শব্দ"
-মেসেজে শব্দ খুঁজে commit বের করে
-git show <commit>
-একটা commit-এর বিস্তারিত
-git blame <ফাইল>
-প্রতি লাইন কে কবে লিখেছে
-git shortlog -sn
-কে কয়টা commit করেছে
-৬. Branch
-কমান্ড
-কাজ
-git branch
-লোকাল branch-এর তালিকা
-git branch -a
-লোকাল ও রিমোট সব branch
-git branch -vv
-প্রতি branch-এর শেষ commit ও ট্র্যাকিং তথ্য
-git switch <নাম>
-branch-এ যায়
-git switch -c <নাম>
-নতুন branch বানিয়ে যায়
-git switch -
-আগের branch-এ ফিরে যায়
-git branch -m <নতুন-নাম>
-বর্তমান branch-এর নাম বদলায়
-git branch -M main
-জোর করে নাম main করে
-git branch -d <নাম>
-merge হওয়া branch মোছে
-git branch -D <নাম>
-merge না হলেও জোর করে মোছে ⚠️
-git push origin --delete <নাম>
-রিমোট branch মোছে
-git checkout <নাম>
-পুরোনো পদ্ধতিতে branch বদল (switch প্রস্তাবিত)
-৭. Merge, Rebase ও Cherry-pick
-কমান্ড
-কাজ
-git merge <branch>
-অন্য branch-এর কাজ বর্তমান branch-এ মেশায়
-git merge --no-ff <branch>
-সবসময় merge commit বানায়
-git merge --squash <branch>
-সব commit এক করে staging-এ আনে
-git merge --abort
-merge বাতিল করে
-git rebase <branch>
-বর্তমান branch-এর commit অন্য branch-এর মাথায় বসায়
-git rebase -i HEAD~3
-শেষ ৩ commit এডিট, একত্র বা সাজানো (interactive)
-git rebase --continue
-conflict মেটানোর পর rebase চালিয়ে যায়
-git rebase --abort
-rebase বাতিল করে
-git cherry-pick <commit>
-অন্য branch থেকে একটা commit নিয়ে আসে
-⚠️ সোনালি নিয়ম: যে commit আগেই push করে অন্যের সাথে শেয়ার করেছেন, সেগুলোতে rebase বা reset করবেন না।
-Merge Conflict সমাধান
-<<<<<<< HEAD
-বর্তমান branch-এর লেখা
-=======
-অন্য branch-এর লেখা
->>>>>>> branch-নাম
-ধাপ
-কাজ
-১
-git status দিয়ে কোন ফাইলে conflict দেখুন
-২
-ফাইল খুলে <<<<<<<, =======, >>>>>>> মুছে সঠিক লেখা রাখুন
-৩
-git add <ফাইল>
-৪
-git commit (rebase হলে git rebase --continue)
-বাতিল
-git merge --abort বা git rebase --abort
-৮. Remote ও GitHub
-কমান্ড
-কাজ
-git remote -v
-রিমোটের তালিকা ও URL
-git remote add origin <URL>
-রিমোট যোগ করে
-git remote set-url origin <URL>
-রিমোটের URL বদলায় (যেমন HTTPS থেকে SSH)
-git remote remove <নাম>
-রিমোট মোছে
-git push -u origin <branch>
-প্রথমবার push, সাথে ট্র্যাকিং ঠিক করে
-git push
-নতুন commit পাঠায়
-git push --force-with-lease
-নিরাপদ জোর করে push (rebase-এর পর) ⚠️
-git fetch
-রিমোটের পরিবর্তন নামায়, মেশায় না
-git fetch --prune
-রিমোটে মুছে যাওয়া branch-এর রেফারেন্স পরিষ্কার করে
-git pull
-fetch + merge
-git pull --rebase
-fetch + rebase (পরিষ্কার ইতিহাসের জন্য)
-Fork ও Pull Request প্রবাহ
-ধাপ
-কাজ
-১
-GitHub-এ রিপো Fork করুন
-২
-git clone git@github.com:আপনি/রিপো.git
-৩
-git remote add upstream <মূল-রিপোর-URL>
-৪
-git switch -c <নতুন-ফিচার>
-৫
-কাজ করে git add ও git commit
-৬
-git push -u origin <নতুন-ফিচার>
-৭
-GitHub-এ Compare & pull request → বর্ণনা লিখে Create
-আপডেট
-রিভিউ অনুযায়ী বদলে আবার git push (PR নিজে আপডেট হয়)
-Fork সিঙ্ক রাখা
-git switch main
-git fetch upstream
-git merge upstream/main
-git push origin main
-৯. ভুল ঠিক করা
-পরিস্থিতি
-কমান্ড
-ফাইলের পরিবর্তন ফেলে দিতে চাই (স্থায়ী) ⚠️
-git restore <ফাইল>
-ভুলে add করেছি
-git restore --staged <ফাইল>
-শেষ commit-এর মেসেজ ভুল
-git commit --amend -m "নতুন মেসেজ"
-শেষ commit-এ একটা ফাইল ভুলে গেছি
-git add <ফাইল> তারপর git commit --amend --no-edit
-push করা commit উল্টাতে চাই (নিরাপদ)
-git revert <commit>
-লোকাল commit বাতিল, পরিবর্তন staged থাকবে
-git reset --soft HEAD~1
-লোকাল commit বাতিল, পরিবর্তন ফাইলে থাকবে
-git reset --mixed HEAD~1
-লোকাল commit ও পরিবর্তন সব মুছতে চাই ⚠️
-git reset --hard HEAD~1
-অ-ট্র্যাক করা ফাইল মুছতে চাই (আগে দেখে নিন)
-git clean -n (পূর্বরূপ), তারপর git clean -f ⚠️
-পুরোনো কোনো ফাইলের সংস্করণ ফিরিয়ে আনতে চাই
-git restore --source=<commit> <ফাইল>
-ভুলে commit হারিয়ে ফেলেছি
-git reflog তারপর git reset --hard <কোড>
-তিন ধরনের reset
-কী হয়
---soft
-HEAD সরে, staging ও ফাইল অক্ষত
---mixed (ডিফল্ট)
-HEAD সরে, staging খালি, ফাইল অক্ষত
---hard
-HEAD, staging ও ফাইল সব পিছনে যায়
-reflog: নিরাপত্তা জাল
-git reflog                        # HEAD-এর সব নড়াচড়ার ইতিহাস
-git reset --hard HEAD@{2}         # ২ ধাপ আগের অবস্থায় ফেরা
-১০. Stash
-কমান্ড
-কাজ
-git stash
-পরিবর্তন তাকে তুলে রাখে
-git stash -u
-নতুন (untracked) ফাইল সহ
-git stash push -m "বর্ণনা"
-নাম দিয়ে তুলে রাখে
-git stash list
-তাকে কী আছে
-git stash show -p
-সবচেয়ে ওপরের stash-এর বিবরণ
-git stash pop
-ফিরিয়ে আনে ও তাক থেকে সরায়
-git stash apply
-ফিরিয়ে আনে, তাকেও রাখে
-git stash drop
-ওপরের stash মোছে
-git stash clear
-সব stash মোছে ⚠️
-১১. Tag
-কমান্ড
-কাজ
-git tag
-সব tag দেখায়
-git tag v1.0
-হালকা tag বসায়
-git tag -a v1.0 -m "বর্ণনা"
-বর্ণনা সহ tag
-git tag -a v0.9 <commit>
-পুরোনো commit-এ tag
-git show v1.0
-tag-এর তথ্য
-git push origin v1.0
-একটা tag GitHub-এ পাঠায়
-git push origin --tags
-সব tag পাঠায়
-git tag -d v1.0
-লোকাল tag মোছে
-git push origin --delete v1.0
-রিমোট tag মোছে
-১২. .gitignore
-প্যাটার্ন
-মানে
-secret.txt
-এই নামের ফাইল বাদ
-logs/
-পুরো ফোল্ডার বাদ
-*.log
-.log দিয়ে শেষ হওয়া সব ফাইল বাদ
-!important.log
-বাদের নিয়ম থেকে এই ফাইল ছাড়
-/build
-শুধু রুট ফোল্ডারের build বাদ
-node_modules/
-নির্ভরতার ফোল্ডার বাদ
-.env
-গোপন কনফিগ ফাইল বাদ
-আগেই commit হয়ে গেছে এমন ফাইল .gitignore-এ দিলেও ট্র্যাক হতে থাকে। ঠিক করতে:
-git rm --cached <ফাইল>
-git commit -m "ফাইলটা আর ট্র্যাক করছি না"
-⚠️ পাসওয়ার্ড বা API key একবার commit হয়ে push হলে ফাঁস ধরে নিন। ফাইল মুছলেও ইতিহাসে থেকে যায়, তাই key বাতিল করে নতুন বানাতে হবে।
-১৩. SSH key
-কমান্ড
-কাজ
-ssh-keygen -t ed25519 -C "ইমেইল"
-নতুন key জোড়া বানায়
-ls -la ~/.ssh
-key ফাইল দেখায়
-cat ~/.ssh/id_ed25519.pub
-public key দেখায় (GitHub-এ পেস্ট করার জন্য)
-eval "$(ssh-agent -s)"
-agent চালু করে
-ssh-add ~/.ssh/id_ed25519
-key agent-এ লোড করে
-ssh-add -l
-agent-এ কোন key আছে
-ssh-keygen -lf ~/.ssh/id_ed25519.pub
-key-র fingerprint
-ssh -T git@github.com
-GitHub-এ সংযোগ পরীক্ষা
-ssh -vT git@github.com
-বিস্তারিত ডিবাগ সহ পরীক্ষা
-🔒 শুধু .pub ফাইলের লেখা শেয়ার করা যায়। .pub ছাড়া id_ed25519 ফাইল (private key) কাউকে দেবেন না, কোথাও পেস্টও করবেন না।
-port 22 ব্লক থাকলে ~/.ssh/config-এ:
-Host github.com
-  Hostname ssh.github.com
-  Port 443
-  User git
-১৪. খোঁজা ও ডিবাগ
-কমান্ড
-কাজ
-git grep "শব্দ"
-ট্র্যাক করা ফাইলে শব্দ খোঁজে
-git log -S"শব্দ"
-যে commit-এ শব্দটা যোগ বা মোছা হয়েছে সেটা খোঁজে
-git blame <ফাইল>
-লাইন ধরে লেখকের তথ্য
-git bisect start
-বাগ কোন commit-এ ঢুকেছে বাইনারি সার্চে বের করার শুরু
-git bisect bad / git bisect good
-বর্তমান commit-কে খারাপ/ভালো চিহ্নিত
-git bisect reset
-bisect শেষ করে ফিরে আসে
-১৫. দরকারি আরও কিছু
-কমান্ড
-কাজ
-git worktree add ../নতুন <branch>
-একই রিপোর আরেকটা ফোল্ডারে আরেক branch খোলে
-git submodule add <URL>
-অন্য রিপো সাব-ফোল্ডার হিসেবে যোগ করে
-git archive -o out.zip HEAD
-বর্তমান অবস্থার ZIP বানায়
-git diff --stat
-কোন ফাইলে কত লাইন বদলেছে
-git config --global pull.rebase true
-git pull-কে ডিফল্টে rebase করায়
-১৬. প্রতিদিনের workflow
-git switch main
-git pull                              # আগে নতুন কাজ নামান
-git switch -c feature-নাম             # নতুন branch
-# ... কাজ করুন ...
-git status
-git diff                              # কী বদলালো দেখুন
-git add .
-git commit -m "পরিষ্কার মেসেজ"
-git push -u origin feature-নাম
-# GitHub-এ Pull Request খুলুন
-# merge হলে:
-git switch main
-git pull
-git branch -d feature-নাম
-১৭. বিপদের সময় কী করবেন
-সমস্যা
-সমাধান
-ভুল branch-এ commit করেছি
-git switch -c সঠিক-branch (commit সাথে চলে আসে), তারপর পুরোনো branch-এ git reset --hard HEAD~1
-সবকিছু এলোমেলো, কী হচ্ছে বুঝছি না
-git status, git log --oneline --graph --all, git reflog
-merge/rebase মাঝপথে আটকে
-git merge --abort বা git rebase --abort
-rejected ... fetch first
-আগে git pull, তারপর git push
-Permission denied (publickey)
-ssh-add -l, না থাকলে ssh-add ~/.ssh/id_ed25519
-fatal: not a git repository
-ভুল ফোল্ডারে আছেন, pwd ও ls -la দেখুন
-Vim-এ আটকে গেছি
-Esc, তারপর :wq + Enter (সেভ) বা :q! (সেভ ছাড়া)
-detached HEAD
-git switch -c নতুন-branch দিয়ে কাজ বাঁচান, বা git switch main
-১৮. তিন নিরাপত্তা নিয়ম
-1.  reset --hard, clean -f, push --force, branch -D চালানোর আগে থামুন এবং নিশ্চিত হন
-2.  push করা commit-এ ইতিহাস বদলাবেন না (rebase, reset, amend), revert ব্যবহার করুন
-3.  পাসওয়ার্ড, API key, private key কখনো commit করবেন না
+# সার্ভার ডিপ্লয়মেন্ট চিটশিট
+
+Linux সার্ভার, PostgreSQL, Nginx, Docker ও CI/CD এক জায়গায়। সার্ভার Ubuntu ধরা হয়েছে, উদাহরণে ব্যাকএন্ড Node.js (অন্য ভাষায় শুধু ইনস্টল ও রান কমান্ড বদলাবে)। `<...>` মানে নিজের মান বসাতে হবে।
+
+## পুরো পথ
+
+| ধাপ | শেখা | প্রজেক্টে কী যোগ হয় |
+| --- | --- | --- |
+| ১ | Linux + Git | সার্ভার ও রিপো তৈরি |
+| ২ | ব্যাকএন্ড + PostgreSQL | API ও ডেটাবেস |
+| ৩ | Nginx | ডোমেইন + HTTPS দিয়ে লাইভ |
+| ৪ | Docker | পুরো স্ট্যাক কন্টেইনারে |
+| ৫ | CI/CD | অটো টেস্ট ও ডিপ্লয় |
+
+**অনুরোধের পথ:** ব্রাউজার → ডোমেইন (DNS) → Nginx (HTTPS) → ব্যাকএন্ড অ্যাপ → PostgreSQL
+
+## ১. সার্ভারে ঢোকা ও ফাইল পাঠানো
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `ssh <user>@<server-ip>` | সার্ভারে লগইন |
+| `ssh -i ~/.ssh/<key> <user>@<server-ip>` | নির্দিষ্ট key দিয়ে লগইন |
+| `ssh-copy-id <user>@<server-ip>` | নিজের public key সার্ভারে যোগ করে (এরপর পাসওয়ার্ড লাগে না) |
+| `scp <ফাইল> <user>@<server-ip>:<পথ>` | পিসি থেকে সার্ভারে ফাইল কপি |
+| `scp <user>@<server-ip>:<পথ> .` | সার্ভার থেকে পিসিতে কপি |
+| `rsync -avz <ফোল্ডার>/ <user>@<server-ip>:<পথ>/` | শুধু বদলানো অংশ সিঙ্ক করে |
+| `exit` | সার্ভার থেকে বের হয় |
+
+`~/.ssh/config`-এ নাম দিয়ে রাখলে শুধু `ssh myserver` লিখলেই হয়:
+
+```
+Host myserver
+  HostName <server-ip>
+  User <user>
+  IdentityFile ~/.ssh/id_ed25519
+```
+
+## ২. নতুন সার্ভারের প্রথম সেটআপ
+
+```bash
+# root হিসেবে ঢুকে:
+apt update && apt upgrade -y
+adduser deploy                        # নতুন ইউজার (root দিয়ে রোজ কাজ নয়)
+usermod -aG sudo deploy               # sudo অনুমতি
+
+# নিজের পিসি থেকে key পাঠান, তারপর deploy ইউজারে লগইন করে দেখুন চলছে কিনা
+ssh-copy-id deploy@<server-ip>
+
+# ফায়ারওয়াল (SSH আগে অনুমতি দিন, নইলে নিজেই বাইরে পড়বেন)
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status
+```
+
+> ⚠️ `ufw enable`-এর আগে অবশ্যই `ufw allow OpenSSH` দিন। না দিলে সার্ভারে আর ঢুকতে পারবেন না।
+
+**নিরাপত্তা বাড়াতে:** key দিয়ে লগইন ঠিকঠাক চলার পর `/etc/ssh/sshd_config`-এ `PasswordAuthentication no` ও `PermitRootLogin no` দিয়ে `sudo systemctl restart ssh` চালান।
+
+## ৩. Linux সার্ভার কমান্ড
+
+### প্যাকেজ ও সার্ভিস
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `sudo apt update` | প্যাকেজ তালিকা হালনাগাদ |
+| `sudo apt install <নাম>` | সফটওয়্যার ইনস্টল |
+| `sudo apt remove <নাম>` | সরায় |
+| `sudo systemctl status <সার্ভিস>` | সার্ভিসের অবস্থা |
+| `sudo systemctl start` / `stop` / `restart <সার্ভিস>` | চালু / বন্ধ / রিস্টার্ট |
+| `sudo systemctl reload <সার্ভিস>` | বন্ধ না করে কনফিগ নতুন করে পড়ায় |
+| `sudo systemctl enable <সার্ভিস>` | সার্ভার চালু হলে অটো চালু হবে |
+| `sudo systemctl enable --now <সার্ভিস>` | এখনই চালু ও অটো চালুর ব্যবস্থা |
+| `journalctl -u <সার্ভিস> -f` | সার্ভিসের লাইভ লগ |
+| `journalctl -u <সার্ভিস> -n 100` | শেষ ১০০ লাইন লগ |
+
+### সিস্টেম দেখা
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `df -h` | ডিস্কের জায়গা |
+| `du -sh <ফোল্ডার>` | ফোল্ডারের আকার |
+| `free -h` | RAM |
+| `top` বা `htop` | চলমান প্রসেস ও CPU/RAM |
+| `ps aux \| grep <নাম>` | প্রসেস খোঁজা |
+| `kill <PID>` | প্রসেস বন্ধ |
+| `ss -tulpn` | কোন পোর্টে কী শুনছে |
+| `curl -I <URL>` | সাইট সাড়া দিচ্ছে কিনা (শুধু হেডার) |
+| `tail -f <লগ-ফাইল>` | লগ লাইভ দেখা |
+
+### ফায়ারওয়াল (`ufw`)
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `sudo ufw status` | নিয়ম দেখায় |
+| `sudo ufw allow 80/tcp` | HTTP-র অনুমতি |
+| `sudo ufw allow 443/tcp` | HTTPS-এর অনুমতি |
+| `sudo ufw allow 'Nginx Full'` | Nginx-এর ৮০ ও ৪৪৩ একসাথে |
+| `sudo ufw delete allow <নিয়ম>` | নিয়ম সরায় |
+
+ডেটাবেসের পোর্ট (৫৪৩২) ইন্টারনেটে **খুলবেন না**।
+
+## ৪. PostgreSQL
+
+### ইনস্টল ও ডেটাবেস বানানো
+
+```bash
+sudo apt install postgresql
+sudo systemctl status postgresql
+sudo -u postgres psql                 # postgres ইউজার হিসেবে psql খোলে
+```
+
+`psql`-এর ভেতরে:
+
+```sql
+CREATE USER appuser WITH PASSWORD '<শক্ত-পাসওয়ার্ড>';
+CREATE DATABASE appdb OWNER appuser;
+\q
+```
+
+### psql-এর ভেতরের কমান্ড
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `\l` | সব ডেটাবেসের তালিকা |
+| `\c <ডেটাবেস>` | ডেটাবেসে সংযোগ |
+| `\dt` | টেবিলের তালিকা |
+| `\d <টেবিল>` | টেবিলের কাঠামো |
+| `\du` | ইউজারদের তালিকা |
+| `\x` | লম্বা ফলাফল সুন্দর করে দেখায় (চালু/বন্ধ) |
+| `\q` | বের হয় |
+
+### বাইরে থেকে সংযোগ ও ব্যাকআপ
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `psql -h localhost -U appuser -d appdb` | নির্দিষ্ট ইউজার ও ডেটাবেসে ঢোকা |
+| `pg_dump -h localhost -U appuser appdb > backup.sql` | ব্যাকআপ নেওয়া |
+| `psql -h localhost -U appuser appdb < backup.sql` | ব্যাকআপ ফেরানো |
+
+### মৌলিক SQL
+
+```sql
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+INSERT INTO users (name, email) VALUES ('রাহাত', 'rahat@example.com');
+SELECT * FROM users;
+SELECT name FROM users WHERE id = 1;
+UPDATE users SET name = 'নতুন নাম' WHERE id = 1;
+DELETE FROM users WHERE id = 1;
+```
+
+> ⚠️ `UPDATE` ও `DELETE`-এ `WHERE` ভুলে গেলে পুরো টেবিলের সব সারি বদলে বা মুছে যায়। আগে `SELECT` দিয়ে দেখে নিন কোন সারিগুলো ধরা পড়ছে।
+
+অ্যাপের সংযোগ লিংক (connection string):
+
+```
+postgresql://appuser:<পাসওয়ার্ড>@localhost:5432/appdb
+```
+
+## ৫. ব্যাকএন্ড অ্যাপ সার্ভারে চালানো
+
+### কোড নামানো ও চালু
+
+```bash
+cd ~
+git clone git@github.com:<আপনি>/<রিপো>.git app
+cd app
+npm install --omit=dev                # Node.js অ্যাপের ক্ষেত্রে
+npm start
+```
+
+### গোপন তথ্য `.env` ফাইলে
+
+```
+DATABASE_URL=postgresql://appuser:<পাসওয়ার্ড>@localhost:5432/appdb
+PORT=3000
+```
+
+`.env` ফাইল **`.gitignore`-এ রাখুন**, কখনো commit করবেন না।
+
+### `systemd` দিয়ে অ্যাপ সবসময় চালু রাখা
+
+`/etc/systemd/system/myapp.service`:
+
+```
+[Unit]
+Description=My App
+After=network.target postgresql.service
+
+[Service]
+User=deploy
+WorkingDirectory=/home/deploy/app
+EnvironmentFile=/home/deploy/app/.env
+ExecStart=/usr/bin/npm start
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now myapp
+sudo systemctl status myapp
+journalctl -u myapp -f
+```
+
+## ৬. Nginx ও HTTPS
+
+### Nginx কমান্ড
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `sudo apt install nginx` | ইনস্টল |
+| `sudo nginx -t` | কনফিগে ভুল আছে কিনা পরীক্ষা |
+| `sudo systemctl reload nginx` | কনফিগ নতুন করে পড়ায় |
+| `sudo systemctl restart nginx` | রিস্টার্ট |
+| `sudo tail -f /var/log/nginx/error.log` | error লগ লাইভ |
+| `sudo tail -f /var/log/nginx/access.log` | access লগ লাইভ |
+
+### Reverse proxy কনফিগ
+
+`/etc/nginx/sites-available/myapp`:
+
+```
+server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/myapp /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+ডিফল্ট সাইট সরাতে: `sudo rm /etc/nginx/sites-enabled/default`
+
+### ডোমেইন ও HTTPS (Let's Encrypt)
+
+| ধাপ | কাজ |
+| --- | --- |
+| ১ | ডোমেইনের DNS-এ **A record** বানিয়ে সার্ভারের IP দিন (`www`-এর জন্যও একটা) |
+| ২ | DNS ছড়াতে কিছুক্ষণ লাগে, `ping example.com` দিয়ে IP মিলছে কিনা দেখুন |
+| ৩ | `sudo ufw allow 'Nginx Full'` |
+| ৪ | `sudo apt install certbot python3-certbot-nginx` |
+| ৫ | `sudo certbot --nginx -d example.com -d www.example.com` |
+| ৬ | `sudo certbot renew --dry-run` (অটো-নবায়ন ঠিক আছে কিনা পরীক্ষা) |
+
+সার্টিফিকেট নিজে থেকে নবায়ন হয়, তবে `--dry-run` একবার চালিয়ে নিশ্চিত হয়ে নিন।
+
+## ৭. Docker
+
+### মূল ধারণা
+
+| শব্দ | মানে |
+| --- | --- |
+| Image | অ্যাপ ও তার সব নির্ভরতার প্যাক করা নকশা (শুধু পড়ার জন্য) |
+| Container | image থেকে চালু হওয়া চলমান কপি |
+| Dockerfile | image কীভাবে বানাতে হবে তার রেসিপি |
+| Volume | কন্টেইনার মুছলেও থেকে যাওয়া ডেটা (ডেটাবেসের জন্য জরুরি) |
+| Network | কন্টেইনারগুলো নিজেদের মধ্যে কথা বলার পথ |
+| Registry | image জমানোর জায়গা (Docker Hub, GHCR) |
+
+### ইনস্টল (Ubuntu সার্ভারে)
+
+Docker-এর অফিসিয়াল ইনস্টল গাইড অনুযায়ী `docker-ce` ও `docker-compose-plugin` ইনস্টল করুন, তারপর:
+
+```bash
+sudo usermod -aG docker $USER         # sudo ছাড়া docker চালাতে (লগআউট-লগইন লাগবে)
+docker --version
+docker compose version
+```
+
+### মূল কমান্ড
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `docker ps` | চলমান কন্টেইনার |
+| `docker ps -a` | বন্ধ হওয়াগুলো সহ সব |
+| `docker images` | image-এর তালিকা |
+| `docker build -t <নাম>:<ট্যাগ> .` | Dockerfile থেকে image বানায় |
+| `docker run -d -p 8080:80 --name <নাম> <image>` | কন্টেইনার চালু (হোস্ট ৮০৮০ → কন্টেইনার ৮০) |
+| `docker run --rm -it <image> sh` | অস্থায়ী কন্টেইনারে ঢোকে, শেষে মুছে যায় |
+| `docker logs -f <নাম>` | লাইভ লগ |
+| `docker exec -it <নাম> sh` | চলমান কন্টেইনারের ভেতরে ঢোকে |
+| `docker stop <নাম>` | বন্ধ করে |
+| `docker start <নাম>` | আবার চালু করে |
+| `docker rm <নাম>` | কন্টেইনার মোছে |
+| `docker rmi <image>` | image মোছে |
+| `docker volume ls` | volume-এর তালিকা |
+| `docker system df` | Docker কতটা জায়গা নিচ্ছে |
+| `docker system prune` | অব্যবহৃত জিনিস মোছে ⚠️ |
+
+### Dockerfile-এর উদাহরণ (Node.js)
+
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+`.dockerignore` ফাইলে `node_modules`, `.git`, `.env` রাখুন, যাতে image-এ গোপন তথ্য ঢুকে না যায়।
+
+## ৮. Docker Compose (পুরো স্ট্যাক)
+
+| কমান্ড | কাজ |
+| --- | --- |
+| `docker compose up -d` | সব সার্ভিস ব্যাকগ্রাউন্ডে চালু |
+| `docker compose up -d --build` | image নতুন করে বানিয়ে চালু |
+| `docker compose ps` | সার্ভিসের অবস্থা |
+| `docker compose logs -f <সার্ভিস>` | লাইভ লগ |
+| `docker compose exec <সার্ভিস> sh` | সার্ভিসের ভেতরে ঢোকে |
+| `docker compose restart <সার্ভিস>` | রিস্টার্ট |
+| `docker compose pull` | নতুন image নামায় |
+| `docker compose down` | সব বন্ধ করে ও কন্টেইনার মোছে (ডেটা থাকে) |
+| `docker compose down -v` | volume সহ মোছে, **ডেটাবেসের ডেটাও যাবে** ⚠️ |
+
+### `compose.yaml` উদাহরণ (অ্যাপ + PostgreSQL)
+
+```yaml
+services:
+  app:
+    build: .
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d appdb"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+```
+
+অ্যাপের `.env`-এ ডেটাবেসের হোস্ট হবে সার্ভিসের নাম, `localhost` নয়:
+
+```
+DATABASE_URL=postgresql://appuser:<পাসওয়ার্ড>@db:5432/appdb
+```
+
+পোর্ট `127.0.0.1:3000:3000` দিলে অ্যাপ শুধু সার্ভারের ভেতর থেকে পাওয়া যায়, বাইরে খোলে না। বাইরের অনুরোধ আসবে Nginx দিয়ে।
+
+## ৯. CI/CD (GitHub Actions)
+
+| শব্দ | মানে |
+| --- | --- |
+| CI | কোড push করলেই অটো build ও টেস্ট |
+| CD | টেস্ট পাশ করলে অটো সার্ভারে ডিপ্লয় |
+| Workflow | `.github/workflows/` ফোল্ডারের YAML ফাইল |
+| Job / Step | workflow-এর কাজ ও তার ধাপ |
+| Secret | গোপন মান (SSH key, সার্ভারের IP), GitHub-এর Settings-এ রাখা হয় |
+
+### CI: টেস্ট চালানো
+
+`.github/workflows/ci.yml`:
+
+```yaml
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+```
+
+### CD: টেস্ট পাশ করলে সার্ভারে ডিপ্লয়
+
+`.github/workflows/deploy.yml`:
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to server
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          HOST: ${{ secrets.SERVER_HOST }}
+          USER: ${{ secrets.SERVER_USER }}
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/id_ed25519
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          ssh "$USER@$HOST" "cd ~/app && git pull && docker compose up -d --build"
+```
+
+### Secrets সেটআপ
+
+| ধাপ | কাজ |
+| --- | --- |
+| ১ | শুধু ডিপ্লয়ের জন্য **আলাদা একটা SSH key** বানান: `ssh-keygen -t ed25519 -f deploy_key -C "github-deploy"` |
+| ২ | `deploy_key.pub`-এর লেখা সার্ভারের `~/.ssh/authorized_keys`-এ যোগ করুন |
+| ৩ | GitHub রিপো → **Settings → Secrets and variables → Actions** |
+| ৪ | `SSH_KEY` (private key-র পুরো লেখা), `SERVER_HOST` (সার্ভারের IP), `SERVER_USER` যোগ করুন |
+| ৫ | সার্ভারের `~/app` ফোল্ডারে আগে একবার `git clone` করে রাখুন (SSH দিয়ে) |
+
+Secret-এর মান লগে ছাপা হয় না, তবে workflow-এ কখনো `echo` করে প্রকাশ করবেন না।
+
+### Actions-এর ফলাফল দেখা
+
+রিপোজিটরির **Actions** ট্যাবে প্রতিটি run-এ সবুজ (সফল) বা লাল (ব্যর্থ) চিহ্ন দেখায়। লালে ক্লিক করে কোন ধাপে কেন ব্যর্থ হলো লগ পড়ুন।
+
+## ১০. প্রতিদিনের ডিপ্লয় প্রবাহ
+
+| ধাপ | কাজ |
+| --- | --- |
+| ১ | `git switch -c feature-নাম` ও কাজ |
+| ২ | লোকালে টেস্ট চালিয়ে দেখা |
+| ৩ | `git push -u origin feature-নাম` ও Pull Request |
+| ৪ | CI টেস্ট সবুজ হলে merge |
+| ৫ | `main`-এ merge হতেই GitHub Actions সার্ভারে ডিপ্লয় করে |
+| ৬ | `curl -I https://example.com` ও `docker compose logs -f app` দিয়ে যাচাই |
+
+## ১১. সমস্যা ও সমাধান
+
+| সমস্যা | কোথায় দেখবেন |
+| --- | --- |
+| সাইট খুলছে না | `curl -I http://127.0.0.1:3000` সার্ভারের ভেতর থেকে, তারপর `sudo nginx -t`, `sudo ufw status` |
+| `502 Bad Gateway` | Nginx অ্যাপে পৌঁছাতে পারছে না। অ্যাপ চলছে কিনা (`systemctl status myapp` বা `docker compose ps`) ও `proxy_pass`-এর পোর্ট মিলছে কিনা দেখুন |
+| `nginx -t` ব্যর্থ | মেসেজে লাইন নম্বর থাকে, সেমিকোলন বা `}` বাদ পড়েছে কিনা দেখুন |
+| HTTPS কাজ করছে না | DNS-এ IP ঠিক আছে কিনা, পোর্ট ৮০ ও ৪৪৩ খোলা কিনা, `sudo certbot certificates` |
+| অ্যাপ ডেটাবেসে ঢুকতে পারছে না | connection string, পাসওয়ার্ড, Docker-এ হোস্ট `db` নাকি `localhost` |
+| `password authentication failed` | ইউজারের পাসওয়ার্ড ও `.env`-এর মান মিলিয়ে নিন |
+| কন্টেইনার বারবার বন্ধ হচ্ছে | `docker compose logs <সার্ভিস>` |
+| `port is already allocated` | ওই পোর্টে অন্য কিছু চলছে, `ss -tulpn` দিয়ে খুঁজুন |
+| `permission denied` (docker) | `sudo usermod -aG docker $USER`, তারপর লগআউট-লগইন |
+| ডিস্ক ভরে গেছে | `df -h`, `docker system df`, পুরোনো image মুছুন |
+| Actions-এ ডিপ্লয় ব্যর্থ | লগে SSH error দেখুন, secret-এর নাম ও key-র লেখা ঠিক আছে কিনা |
+| `Permission denied (publickey)` | সার্ভারের `authorized_keys`-এ সঠিক public key আছে কিনা |
+
+## ১২. নিরাপত্তা তালিকা
+
+1. root দিয়ে রোজ কাজ নয়, আলাদা ইউজার ও `sudo`
+2. পাসওয়ার্ডের বদলে SSH key দিয়ে লগইন
+3. ফায়ারওয়াল চালু রাখুন, শুধু ২২, ৮০, ৪৪৩ খোলা
+4. ডেটাবেসের পোর্ট ৫৪৩২ ইন্টারনেটে খুলবেন না
+5. `.env`, পাসওয়ার্ড, private key কখনো commit করবেন না
+6. নিয়মিত `sudo apt update && sudo apt upgrade`
+7. ডেটাবেসের ব্যাকআপ নিন ও একবার ফেরানোর চেষ্টা করে দেখুন
+8. ডিপ্লয়ের জন্য আলাদা SSH key ব্যবহার করুন, নিজের মূল key নয়
+9. `docker compose down -v`, `DROP`, `DELETE`, `rm -r` চালানোর আগে থামুন
