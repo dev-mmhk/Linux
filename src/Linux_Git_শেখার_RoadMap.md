@@ -216,7 +216,7 @@
 1. error মেসেজটা পুরো পড়ব
 2. `git status`, `git log --oneline --graph --all`, `ssh -vT git@github.com` চালিয়ে দেখব
 3. `man <কমান্ড>` বা `git help <কমান্ড>` পড়ব
-4. [Git চিটশিট](git-cheatsheet.md) খুলে মিলিয়ে নেব
+4. [Git চিটশিট](Git%20সম্পূর্ণ%20চিটশিট.md) খুলে মিলিয়ে নেব
 
 ## পরবর্তী লক্ষ্য
 
